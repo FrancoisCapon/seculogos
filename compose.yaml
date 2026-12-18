@@ -11,6 +11,7 @@ services:
       - "127.0.0.1:8080:8080"
     networks:
       - frontend_net
+      - backend_net
     depends_on:
       api:
         condition: service_healthy
@@ -44,7 +45,6 @@ services:
       - jwt_secret
     networks:
       - frontend_net
-      - backend_net
     depends_on:
       postgres:
         condition: service_healthy
